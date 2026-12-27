@@ -1,12 +1,41 @@
-# Ryan Zhang · 个人作品集
+# Ryan Zhang · Portfolio
 
-双击 `index.html` 就可以预览。不需要安装依赖或构建，网站也可以直接由 GitHub Pages 托管。默认界面为英文，访客可以切换到中文。
+[Visit the portfolio](https://ryanzhangstu.github.io/) · [Projects](https://ryanzhangstu.github.io/#projects) · [About](https://ryanzhangstu.github.io/#about) · [中文说明](README.zh-CN.md)
 
-## 添加第一件作品
+A bilingual home for Ryan Zhang’s projects. On the cover, 27 independently rendered modules form a cube. Drag it to see the controls on each face, tap it to turn the top layer, or choose **Explode** to see how the pieces fit together.
 
-只需要修改 [js/content.js](js/content.js)。`bio` 对应「关于」页的个人简介，`projects` 数组决定项目的展示顺序。两个字段都可以留空。添加项目后，项目索引会替换空文件夹，详情页也会自动生成。
+[![Portfolio homepage with Ryan Zhang’s name and an orange, black and ivory modular cube](docs/preview.png)](https://ryanzhangstu.github.io/)
 
-把下方的对象放入 `projects` 的方括号内，填写 `slug` 和 `title` 即可显示。其余字段可以删除。多件作品之间用英文逗号分隔。
+## Explore
+
+| On the site | What to try |
+| --- | --- |
+| Home | Select a color in the footer to change the cube and the interface together. The round button in the header switches between light and dark modes. |
+| Projects | Open a project to see its write-up, images and available links. Each project has its own URL. An empty collection displays a folder. |
+| About | Flip the card to reveal a QR code for [Ryan’s GitHub profile](https://github.com/ryanzhangstu). |
+
+Use **EN** or **中** to switch languages. The browser remembers the language, theme and accent color on this device.
+
+To use the cube with a keyboard, focus it with `Tab`. The arrow keys rotate the view, `Enter` or `Space` turns the top layer, and `Home` resets it. The site respects reduced-motion preferences and displays a still image when WebGL 2 is unavailable.
+
+## Run locally
+
+Open [index.html](index.html) in a browser. The site uses plain HTML, CSS and JavaScript, with local fonts and artwork. No package installation or build step is required.
+
+For a local HTTP preview, run the following from the repository root and open [localhost:8000](http://localhost:8000/).
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+## Update the portfolio
+
+Edit [js/content.js](js/content.js). Set `bio` to the introduction for the About page. Add one object per project inside the `projects` array, in display order. Only a unique `slug` and a nonempty `title` are required.
+
+<details>
+<summary>Project template and field guide</summary>
+
+Copy this object into the array and fill in the applicable fields. Separate multiple objects with commas.
 
 ```js
 {
@@ -25,27 +54,24 @@
 }
 ```
 
-- `slug` 用小写英文字母、数字和连字符组成。每个项目使用不同的值，生成的链接格式为 `#projects/slug`。分享后尽量保持它不变。
-- `title` 是项目名，`summary` 用一两句话概括作品。合作项目可以用 `role` 说明自己负责的部分。
-- `sections` 按顺序显示小节。可以用它记录问题、尝试、做出的取舍和实际结果。正文用 `\n\n` 分段。
-- 图片放进 `assets/`，将相对路径填写到 `cover` 或 `image`。在 `alt` 中写明图片呈现的内容。支持 WebP、AVIF、PNG、JPEG、GIF 和 SVG。
-- `demo` 和 `source` 分别使用演示页面和代码仓库的完整 HTTPS 地址。没有公开链接时留空。
-- 简介、标题、分工、摘要、小节正文和图片说明都接受单个字符串或中英文对象。只写一种语言时，两个界面都会显示它。
+- **Permalink** — Start `slug` with a lowercase ASCII letter or digit. Use lowercase letters, digits and hyphens. Keep it stable once you share `https://ryanzhangstu.github.io/#projects/<slug>`.
+- **Writing** — Use `summary` for a short overview, `role` for your contribution and `sections` for the problem, approach and results. Use `\n\n` between paragraphs.
+- **Languages** — The bio and all descriptive text accept either a string or an object with `en` and `zh` entries. If only one translation is present, both languages use it.
+- **Images** — Save files under [assets](assets/). Use relative paths such as `assets/cover.webp` for `cover` or `image`. Describe each image in the corresponding `alt` field.
+- **Links** — Provide full HTTPS URLs for the live demo and source repository. Omit any fields you do not need.
 
-## 交互与显示
+</details>
 
-在首页拖动立方体可以旋转观察，轻点会转动顶层。「拆解」切换展开状态，旁边的复位按钮恢复初始视角。用 Tab 聚焦模型后，方向键负责旋转，回车键或空格键转动顶层，Home 键复位。关于页的名片可以翻转，背面的二维码指向公开的 GitHub 主页。
+## Source and deployment
 
-语言、明暗模式和强调色只保存在当前浏览器中。页面尊重系统的减少动态效果设置。在不支持 WebGL 2 的环境中，模型会切换为静态封面。
+| File | Responsibility |
+| --- | --- |
+| [index.html](index.html) | Page structure, bilingual labels and inline icons |
+| [style.css](style.css) | Responsive layouts, color themes, motion and print styles |
+| [js/app.js](js/app.js) | Navigation, project views, language settings and input handling |
+| [js/studio.js](js/studio.js) | Procedural geometry, surface markings, lighting and WebGL 2 rendering |
+| [js/content.js](js/content.js) | Biography and project records |
 
-## 文件
+GitHub Pages serves the repository root from `main`. Check changes locally, push to `main`, then follow the [Pages deployment](https://github.com/ryanzhangstu/ryanzhangstu.github.io/actions) and verify the [live site](https://ryanzhangstu.github.io/).
 
-- [index.html](index.html) 存放站点结构、姓名、公开 GitHub 链接和双语界面文字。
-- [style.css](style.css) 控制版式、颜色、动态效果、响应式布局和打印样式。
-- [js/app.js](js/app.js) 处理页面导航、作品数据、手势和键盘交互。
-- [js/studio.js](js/studio.js) 在浏览器中生成三维模型、材质和光照。
-- [assets](assets/) 包含静态封面、图标、二维码和本地字体。Geist 与 IBM Plex Mono 的 SIL Open Font License 随字体一并保留。
-
-## 发布前
-
-在预览中检查两种语言和手机端的显示，逐个打开项目链接。仓库是公开的，请只提交准备公开的内容。确认作品集可以对外展示后，再把改动合并到 GitHub Pages 使用的分支。
+The bundled typefaces are [Geist](assets/geist-LICENSE.txt) and [IBM Plex Mono](assets/plex-LICENSE.txt), both distributed under the SIL Open Font License 1.1.
