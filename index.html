@@ -13,11 +13,12 @@
     (function () {
       try {
         const root=document.documentElement;
-        const theme=localStorage.getItem('rz-theme'), accent=localStorage.getItem('rz-accent');
+        const read=k=>{try{const v=localStorage.getItem('rz-'+k);if(v)return v;}catch{}const m=document.cookie.match(new RegExp('(?:^|; )rz-'+k+'=([^;]*)'));return m?decodeURIComponent(m[1]):null;};
+        const theme=read('theme'), accent=read('accent');
         if(theme==='dark'||theme==='light')root.dataset.theme=theme;
         else root.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
         if(['blue','green','violet'].includes(accent))root.dataset.accent=accent;
-        if(localStorage.getItem('rz-lang')==='zh')root.lang='zh-CN';
+        if(read('lang')==='zh')root.lang='zh-CN';
       }catch{}
     })();
   </script>
@@ -79,6 +80,27 @@
     </symbol>
     <symbol id="folder-panel" viewBox="0 0 480 335">
       <path d="M0 29Q0 0 29 0h108q15 0 25 9l22 21q10 9 24 9h244q28 0 28 28v241q0 27-27 27H27Q0 335 0 308z"/>
+    </symbol>
+    <symbol id="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14m-6-6 6 6-6 6"/>
+    </symbol>
+    <symbol id="arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 12H5m6-6-6 6 6 6"/>
+    </symbol>
+    <symbol id="arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7 17 17 7M8 7h9v9"/>
+    </symbol>
+    <symbol id="play" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M7.5 5.4a1.1 1.1 0 0 1 1.65-.95l10.2 6.6a1.1 1.1 0 0 1 0 1.9l-10.2 6.6A1.1 1.1 0 0 1 7.5 18.6z"/>
+    </symbol>
+    <symbol id="folder-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h4.1l2 2.2H18.5A2.5 2.5 0 0 1 21 9.7v1.3M3 7.5V17a2 2 0 0 0 2 2h13.2a2 2 0 0 0 1.93-1.48l1.62-6a1.5 1.5 0 0 0-1.45-1.9H6.2a1.8 1.8 0 0 0-1.74 1.34L3 17"/>
+    </symbol>
+    <symbol id="expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>
+    </symbol>
+    <symbol id="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round">
+      <path d="M6 6l12 12M18 6 6 18"/>
     </symbol>
   </svg>
   <a class="skip" href="#main" data-en="Skip to content" data-zh="跳至正文">Skip to content</a>
@@ -150,40 +172,86 @@
       </section>
       <section id="projects" class="page subpage" hidden>
         <div class="intro">
+          <div class="kicker">
+            <svg aria-hidden="true"><use href="#sunburst"/></svg>
+            <span data-en="Archive" data-zh="作品档案">Archive</span>
+          </div>
           <h1 class="section-title"><span data-en="Projects" data-zh="项目">Projects</span><span class="period">.</span></h1>
-          <div class="empty">
+          <div class="archive-intro">
+            <div class="actions">
+              <button type="button" class="primary enter-gallery" id="enter-gallery-btn">
+                <svg aria-hidden="true"><use href="#folder-open"/></svg>
+                <span data-en="Enter exhibition" data-zh="进入展馆">Enter exhibition</span>
+              </button>
+            </div>
+          </div>
+          <div class="empty" hidden>
             <p data-en="No projects published yet." data-zh="暂时还没有公开的项目。">No projects published yet.</p>
             <a class="github" href="https://github.com/ryanzhangstu" target="_blank" rel="noopener noreferrer">
               <svg aria-hidden="true"><use href="#github"/></svg>GitHub
             </a>
           </div>
         </div>
-        <div class="project-art display-object" aria-hidden="true">
-          <div class="paper"><i></i><i></i><i></i><i></i></div>
-          <div class="shadow"></div>
-          <div class="folder">
-            <svg class="folder-back" viewBox="0 0 480 335">
-              <defs>
-                <linearGradient id="backing" x2=".27" y2="1">
-                  <stop stop-color="var(--accent)"/>
-                  <stop offset="1" stop-color="color-mix(in srgb, var(--accent), #140d07 50%)"/>
-                </linearGradient>
-              </defs>
-              <use href="#folder-panel" fill="url(#backing)"/>
-              <path d="M25 24h82" stroke="#180b05" opacity=".78" stroke-width="4" stroke-dasharray="4 4"/>
-            </svg>
-            <div class="file file-rear"></div>
-            <div class="file file-main">
-              <div class="file-ruling"></div>
-              <svg><use href="#sunburst"/></svg>
-            </div>
-            <div class="folder-front">
-              <span class="emboss"><svg><use href="#monogram"/></svg></span>
-              <span class="folder-ribs"></span>
-            </div>
+        <div class="project-art display-object">
+          <div class="paper" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="shadow" aria-hidden="true"></div>
+          <button type="button" class="folder-trigger" aria-label="Open project exhibition" data-label="Open project exhibition|打开作品展馆">
+            <span class="folder">
+              <svg class="folder-back" viewBox="0 0 480 335" aria-hidden="true">
+                <defs>
+                  <linearGradient id="backing" x2=".27" y2="1">
+                    <stop stop-color="var(--accent)"/>
+                    <stop offset="1" stop-color="color-mix(in srgb, var(--accent), #140d07 50%)"/>
+                  </linearGradient>
+                </defs>
+                <use href="#folder-panel" fill="url(#backing)"/>
+                <path d="M25 24h82" stroke="#180b05" opacity=".78" stroke-width="4" stroke-dasharray="4 4"/>
+              </svg>
+              <span class="file file-rear" aria-hidden="true">
+                <span class="slip-grid"></span>
+              </span>
+              <span class="file file-main" aria-hidden="true">
+                <span class="slip-head">
+                  <span class="slip-code" id="folder-main-code">EX-01</span>
+                  <svg class="slip-seal"><use href="#sunburst"/></svg>
+                </span>
+                <svg class="slip-schematic" viewBox="0 0 360 150" fill="none" aria-hidden="true">
+                  <path d="M52 106C28 106 24 72 48 56L128 28C158 18 182 32 192 50C202 68 228 66 244 48C262 28 308 26 322 52C336 78 318 114 278 116L182 118C152 118 136 96 112 96C88 96 76 106 52 106Z" stroke="currentColor" stroke-width="11" stroke-opacity=".07"/>
+                  <path d="M52 106C28 106 24 72 48 56L128 28C158 18 182 32 192 50C202 68 228 66 244 48C262 28 308 26 322 52C336 78 318 114 278 116L182 118C152 118 136 96 112 96C88 96 76 106 52 106Z" stroke="currentColor" stroke-width="1.35" stroke-opacity=".38"/>
+                  <path d="M128 28C158 18 182 32 192 50C202 68 228 66 244 48C262 28 308 26 322 52" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+                  <circle cx="244" cy="48" r="3.6" fill="var(--accent)"/>
+                </svg>
+                <span class="file-ruling"></span>
+              </span>
+              <span class="folder-front" aria-hidden="true">
+                <span class="emboss"><svg><use href="#monogram"/></svg></span>
+                <span class="folder-ribs"></span>
+              </span>
+            </span>
+            <span class="folder-label js-only">
+              <svg aria-hidden="true"><use href="#folder-open"/></svg>
+              <span data-en="Open archive" data-zh="点击开启展馆">Open archive</span>
+            </span>
+          </button>
+        </div>
+      </section>
+      <section id="gallery" class="page pavilion" hidden>
+        <div class="pavilion-head">
+          <h1 class="pavilion-heading"><span data-en="Exhibition" data-zh="作品展馆">Exhibition</span><span class="period">.</span></h1>
+          <div class="pavilion-actions">
+            <div class="pavilion-filters" id="pavilion-filters" role="group" aria-label="Filter projects" data-label="Filter projects|按类别筛选" hidden></div>
+            <button type="button" class="pavilion-back" id="pavilion-back-btn">
+              <svg aria-hidden="true"><use href="#arrow-left"/></svg>
+              <span data-en="Folder" data-zh="档案夹">Folder</span>
+            </button>
           </div>
         </div>
-        <div class="project-list" hidden></div>
+        <div class="pavilion-stage" id="pavilion-stage">
+          <div class="rail-frame">
+            <div class="paper" aria-hidden="true"></div>
+            <div class="pavilion-rail" id="pavilion-rail" tabindex="0" aria-label="Exhibition hall" data-label="Exhibition hall|作品展馆"></div>
+          </div>
+        </div>
       </section>
       <section id="about" class="page subpage" hidden>
         <div class="intro">
@@ -216,7 +284,6 @@
           </button>
         </div>
       </section>
-      <article id="detail" class="page case-study" hidden></article>
     </main>
 
     <footer class="foot">
@@ -229,6 +296,39 @@
         <button data-color="violet" data-label="Violet|紫罗兰" type="button" aria-label="Violet" aria-pressed="false"></button>
       </div>
     </footer>
+  </div>
+
+  <div id="play-bay" class="play-bay" role="dialog" aria-modal="true" aria-labelledby="bay-title" hidden>
+    <div class="bay-bar">
+      <div class="bay-identity">
+        <span class="led led-live" aria-hidden="true"></span>
+        <span class="bay-code" id="bay-code">EX-01</span>
+        <span class="bay-sep" aria-hidden="true">/</span>
+        <strong class="bay-title" id="bay-title"></strong>
+        <span class="bay-hint" id="bay-hint"></span>
+      </div>
+      <div class="bay-actions">
+        <button type="button" class="bay-btn" id="bay-reload" aria-label="Reload exhibit" data-label="Reload exhibit|重新加载">
+          <svg aria-hidden="true"><use href="#reset"/></svg>
+        </button>
+        <button type="button" class="bay-btn" id="bay-fullscreen" aria-label="Fullscreen" data-label="Fullscreen|全屏显示">
+          <svg aria-hidden="true"><use href="#expand"/></svg>
+        </button>
+        <a class="bay-btn" id="bay-external" target="_blank" rel="noopener noreferrer" aria-label="Open in new tab" data-label="Open in new tab|新标签页打开">
+          <svg aria-hidden="true"><use href="#arrow-up-right"/></svg>
+        </a>
+        <button type="button" class="bay-close" id="bay-close">
+          <svg aria-hidden="true"><use href="#close"/></svg>
+          <span data-en="Exit bay" data-zh="退出试玩舱">Exit bay</span>
+        </button>
+      </div>
+    </div>
+    <div class="bay-viewport" id="bay-viewport">
+      <div class="bay-loader" id="bay-loader">
+        <svg class="bay-spinner" aria-hidden="true"><use href="#sunburst"/></svg>
+        <span class="bay-load-label" data-en="INITIALIZING INTERACTIVE BUILD..." data-zh="正在加载交互展品引擎…">INITIALIZING INTERACTIVE BUILD...</span>
+      </div>
+    </div>
   </div>
 </body>
 </html>
