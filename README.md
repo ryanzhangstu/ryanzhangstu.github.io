@@ -15,14 +15,14 @@ A bilingual personal portfolio for Ryan Zhang, combining a tactile Swiss-industr
 | Exhibition | Drag, scroll, or press `←` / `→` along the horizontal rail. Hover any `EX` plinth for tactile lift and focus cues, tilt or probe the interactive 4-circuit cover plate on **EX-01 · APEX GT**, and launch the standalone WebGL 2 racing game inside the full-viewport **Play Bay** or in a dedicated fullscreen tab. |
 | About | Flip the card to reveal a QR code for [Ryan’s GitHub profile](https://github.com/ryanzhangstu). |
 
-Use **EN** or **中** to switch languages. Language, theme, and accent color are persisted locally on each device (`localStorage` with cookie fallback). Interactive exhibits under `exhibits/` share the same origin, so in-game records (such as APEX GT best lap times, ghost paths, and driving preferences) persist across both the Play Bay and direct fullscreen tabs.
+Use **EN** or **中** to switch languages. Language, theme, and accent color are persisted locally on each device (`localStorage` with cookie fallback). Mounted exhibits hosted under `https://ryanzhangstu.github.io/` (or `exhibits/`) share the same origin, so in-game records (such as APEX GT best lap times, ghost paths, and driving preferences) persist across both the Play Bay and direct fullscreen tabs.
 
 To operate the cube with a keyboard, focus it with `Tab`. Arrow keys orbit the view, `Enter` or `Space` twists the top layer, and `Home` resets it. The site respects reduced-motion preferences and falls back to a static poster when WebGL 2 is unavailable.
 
 ## Featured Exhibit · EX-01
 
-- **APEX GT (Solo Edition)** — Mounted at [exhibits/apex-gt/index.html](exhibits/apex-gt/index.html). Built with Three.js / WebGL 2, 120 Hz fixed-step physics, dynamic weather, keyboard / touch / gamepad controls, and 4 circuits (`Sunset Bay`, `Alpine`, `Sakura Pass`, `Redrock Canyon`) whose exact topologies appear on the interactive cover plate.
-- **Hot-Swappable Slot** — Upgrading to a future online edition requires only replacing `exhibits/apex-gt/index.html` or pointing `embed.src` in [js/content.js](js/content.js) to an HTTPS URL.
+- **APEX GT** — Mounted directly from the dedicated [ryanzhangstu/apex-gt](https://github.com/ryanzhangstu/apex-gt) release at [https://ryanzhangstu.github.io/apex-gt/](https://ryanzhangstu.github.io/apex-gt/) (same GitHub Pages origin). Built with Three.js / WebGL 2, 120 Hz fixed-step physics, dynamic weather, keyboard / touch / gamepad controls, regular race & ghost challenge modes, multiplayer room / leaderboard support, and 4 circuits (`Sunset Bay`, `Alpine`, `Sakura Pass`, `Redrock Canyon`) whose exact topologies appear on the interactive cover plate.
+- **Hot-Swappable Slot** — Any update published to `ryanzhangstu/apex-gt` (including multiplayer relay updates in `server-url.js`) automatically appears in the Play Bay and fullscreen launch with zero changes to this repository.
 
 ## Run locally
 
@@ -88,7 +88,7 @@ Copy this object into the `projects` array and fill in the applicable fields. Se
 | [js/app.js](js/app.js) | Navigation, 3D folder spring physics, Exhibition rail, interactive circuit plate, Play Bay, and storage |
 | [js/studio.js](js/studio.js) | Procedural modular cube geometry, markings, lighting, and WebGL 2 rendering |
 | [js/content.js](js/content.js) | Biography, exhibition settings, and project records |
-| [exhibits/](exhibits/) | Standalone interactive HTML exhibits mounted into the Play Bay (e.g. `exhibits/apex-gt/index.html`) |
+| `exhibits/` *(optional)* | Local folder for self-contained interactive HTML exhibits when not hosted externally |
 
 GitHub Pages serves the repository root from `main`. Preview changes locally, push to `main`, then track the [Pages deployment](https://github.com/ryanzhangstu/ryanzhangstu.github.io/actions) and verify the [live site](https://ryanzhangstu.github.io/).
 

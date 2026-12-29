@@ -15,14 +15,14 @@
 | 作品展馆 | 支持鼠标拖拽、滚轮或键盘 `←` / `→` 沿水平展轨浏览；悬浮任意 `EX` 展卡触发微浮抬升、铭牌背光与精简扫光指示；左侧 **EX-01 · APEX GT** 封面支持 3D 倾斜、磁吸探针与 4 条真实赛道切换，并可一键启动全屏**试玩舱**或**独立全屏打开**。 |
 | 关于我 | 翻转名片，扫描背面二维码打开 [Ryan 的 GitHub 主页](https://github.com/ryanzhangstu)。 |
 
-通过顶部 **EN** / **中** 切换语言。语言、明暗模式与强调色会在每位访客的本地设备上独立保存（`localStorage` + Cookie 双写备份）。挂载在 `exhibits/` 下的交互作品与主站同源，因此在试玩舱和独立全屏页中共享并持久保存本地数据（如 APEX GT 的最佳圈速、幽灵车轨迹与驾驶设置）。
+通过顶部 **EN** / **中** 切换语言。语言、明暗模式与强调色会在每位访客的本地设备上独立保存（`localStorage` + Cookie 双写备份）。挂载在 `https://ryanzhangstu.github.io/` 同域名（或本地 `exhibits/`）下的交互作品与主站同源，因此在试玩舱和独立全屏页中共享并持久保存本地数据（如 APEX GT 的最佳圈速、幽灵车轨迹与驾驶设置）。
 
 使用键盘时，按 `Tab` 聚焦立方体，方向键旋转视角，回车键或空格键转动顶层，`Home` 键复位。网站遵循系统的减少动态效果设置，不支持 WebGL 2 时会回退为静态封面。
 
 ## 展出作品 · EX-01
 
-- **APEX GT（单机版）** — 位于 [exhibits/apex-gt/index.html](exhibits/apex-gt/index.html)。基于 Three.js / WebGL 2 构建，120 Hz 固定物理步长、动态天气，支持键鼠 / 触屏 / 手柄操控，内置 4 条真实赛道（落日海湾、阿尔卑斯、樱岚山道、赤岩峡谷），其精确几何拓扑直接绘制于展卡交互封面之上。
-- **热插拔升级接口** — 后续联机版完工后，只需直接替换 `exhibits/apex-gt/index.html`，或在 [js/content.js](js/content.js) 中将 `embed.src` 改为线上 HTTPS 链接，无需修改任何界面代码。
+- **APEX GT · 巅峰竞速** — 直接挂载自独立仓库 [ryanzhangstu/apex-gt](https://github.com/ryanzhangstu/apex-gt) 的线上版 [https://ryanzhangstu.github.io/apex-gt/](https://ryanzhangstu.github.io/apex-gt/)（与主站同源）。基于 Three.js / WebGL 2 构建，120 Hz 固定物理步长、动态天气，支持键鼠 / 触屏 / 手柄操控、常规比赛 / 幽灵挑战 / 多人竞速 / 巅峰圈速榜，内置 4 条真实赛道（落日海湾、阿尔卑斯、樱岚山道、赤岩峡谷），其精确几何拓扑直接绘制于展卡交互封面之上。
+- **自动同步热插拔** — 后续在 `ryanzhangstu/apex-gt` 发布的任何更新（包括在 `server-url.js` 中接入公网联机地址）都会自动同步到作品展馆试玩舱与独立全屏入口，无需修改主站代码。
 
 ## 本地预览
 
@@ -88,7 +88,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 | [js/app.js](js/app.js) | 路由导航、3D 档案夹弹簧物理、展轨交互、实时赛道封面、试玩舱与本地存储 |
 | [js/studio.js](js/studio.js) | 首页 27 模块三维立方体、表面纹理、光照与 WebGL 2 渲染 |
 | [js/content.js](js/content.js) | 个人简介、展馆配置与作品数据 |
-| [exhibits/](exhibits/) | 挂载进试玩舱的独立交互 HTML 作品目录（如 `exhibits/apex-gt/index.html`） |
+| `exhibits/` *（可选）* | 本地托管的独立交互 HTML 作品目录（也可直接填写同源或 HTTPS 外链） |
 
 GitHub Pages 从 `main` 分支根目录自动发布。本地核对无误后推送到 `main`，可在 [Actions](https://github.com/ryanzhangstu/ryanzhangstu.github.io/actions) 查看构建状态，完成后访问[正式网站](https://ryanzhangstu.github.io/)核对。
 

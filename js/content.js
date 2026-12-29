@@ -21,10 +21,6 @@ window.portfolio = {
       slug: 'apex-gt',
       code: 'EX-01',
       status: 'live',
-      statusLabel: {
-        en: 'Solo Edition',
-        zh: '单机版',
-      },
       category: {
         en: '3D Racing',
         zh: '3D 竞速',
@@ -39,14 +35,13 @@ window.portfolio = {
       artworkMeta: {
         mark: 'APEX GT',
       },
-      // Hot-swappable exhibit slot: replace `exhibits/apex-gt/index.html` or swap `src`
-      // to an HTTPS URL once the online multiplayer build is finalized.
+      // Live APEX GT release hosted on the same GitHub Pages origin (ryanzhangstu/apex-gt).
       embed: {
         mode: 'ready',
-        src: 'exhibits/apex-gt/index.html',
+        src: 'https://ryanzhangstu.github.io/apex-gt/',
         controls: {
-          en: 'WASD / Arrows Drive · Space Drift · C Camera · O Settings · Esc Pause',
-          zh: 'WASD / 方向键驾驶 · 空格甩尾 · C 切视角 · O 驾驶设置 · Esc 暂停',
+          en: 'WASD / Arrows Drive · Space Drift · C Camera · V Mode · O Settings · Esc Pause',
+          zh: 'WASD / 方向键驾驶 · 空格漂移 · C 视角 · V 切换模式 · O 设置 · Esc 暂停',
         },
       },
       specs: [
