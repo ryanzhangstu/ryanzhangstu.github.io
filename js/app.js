@@ -1131,17 +1131,20 @@
   // Exhibit Plinth for the horizontal Pavilion Rail
   function makeExhibitPlinth(item, index, orderIdx) {
     const code = exhibitCode(item, index);
+    const status = statusInfo(item);
     const embed = playableEmbed(item);
     const plinth = node('article', 'plinth plinth-work');
     plinth.dataset.slug = item.slug;
     plinth.style.setProperty('--i', String(orderIdx));
 
-    // Clean top bar: EX-01 + year only
+    // Clean top bar: EX-01 + year + status pill
     const bar = node('div', 'plinth-bar');
     const left = node('div', 'plinth-id');
     left.append(node('span', 'ex-code', code));
     if (item.year) left.append(node('span', '', String(item.year)));
-    bar.append(left);
+    const right = node('span', 'status-pill');
+    right.append(node('i', 'led ' + status.ledClass), node('span', '', status.label));
+    bar.append(left, right);
 
     const body = node('div', 'plinth-body');
     const vitrine = node('div', 'plinth-vitrine');
