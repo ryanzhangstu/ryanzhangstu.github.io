@@ -897,7 +897,7 @@
             `<path d="M${x} 98v-11a4.5 4.5 0 0 1 9 0v11Z" fill="var(--art-faint)"/>`)}
           <path d="M156 128L250 94L344 128V134H156ZM163 134H337V235H163Z"/>
           <path d="M165 128L250 99L335 128Z" fill="var(--art-faint)"/>
-          <circle cx="250" cy="115" r="7" stroke="var(--accent)" stroke-width="1.7"/>
+          <circle cx="250" cy="115" r="7" stroke="var(--art-track-dash)" stroke-width="1.5"/>
           <path d="M163 157H337M163 181H337M156 205H344V210H156Z"/>
           ${repeat([171,189,230,270,311,329], x =>
             `<path d="M${x-6} 134h12v5h-3v61h3v5h-12v-5h3v-61h-3Z"/>`)}
