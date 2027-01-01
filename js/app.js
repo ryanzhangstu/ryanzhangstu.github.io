@@ -1173,7 +1173,7 @@
     if (embed) {
       const playBtn = node('button', 'primary');
       playBtn.type = 'button';
-      playBtn.append(icon('play'), node('span', '', translate('Launch play bay', '进入试玩舱')));
+      playBtn.append(icon('play'), node('span', '', copy(item.embed.launchLabel) || translate('Launch play bay', '进入试玩舱')));
       playBtn.addEventListener('click', () => openPlayBay(item, index));
       actions.append(playBtn);
 

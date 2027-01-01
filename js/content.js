@@ -60,6 +60,28 @@ window.portfolio = {
       ],
     },
 
+    {
+      slug: 'dipont-huayao-model',
+      code: 'EX-02',
+      status: 'live',
+      category: { en: '3D Architecture', zh: '三维建筑' },
+      title: { en: 'Dipont Huayao', zh: '昆山狄邦华曜学校' },
+      year: '2027',
+      cover: 'assets/exhibits/dipont-huayao-model/cover.webp',
+      alt: { en: 'Aerial view of the campus in Kunshan', zh: '昆山狄邦华曜学校校园鸟瞰' },
+      embed: {
+        mode: 'ready',
+        src: 'https://ryanzhangstu.github.io/dipont-huayao-model/',
+        launchLabel: { en: 'Explore in 3D', zh: '浏览模型' },
+      },
+      specs: [
+        { label: { en: 'Model', zh: '模型' }, value: { en: 'Campus exterior', zh: '校园外景' } },
+        { label: { en: 'Scale', zh: '比例' }, value: '1:1' },
+        { label: { en: 'Tools', zh: '制作工具' }, value: 'Blender · Three.js' },
+        { label: { en: 'Views', zh: '视角' }, value: { en: '5 camera presets', zh: '5 个预设机位' } },
+      ],
+    },
+
     /*
      * ── Template for EX-02, EX-03, … ─────────────────────────────────────────
      * Copy this block to add any new standalone HTML experiment or project:
