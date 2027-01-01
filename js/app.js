@@ -1048,8 +1048,6 @@
     const title = copy(item.title);
     $('#bay-code').textContent = exhibitCode(item, index);
     $('#bay-title').textContent = title;
-    $('#bay-hint').textContent = embed.hint;
-    $('#bay-hint').hidden = !embed.hint;
     $('#bay-external').href = embed.src;
     playBay.dataset.src = embed.src;
     playBay.dataset.title = title;
@@ -1133,20 +1131,17 @@
   // Exhibit Plinth for the horizontal Pavilion Rail
   function makeExhibitPlinth(item, index, orderIdx) {
     const code = exhibitCode(item, index);
-    const status = statusInfo(item);
     const embed = playableEmbed(item);
     const plinth = node('article', 'plinth plinth-work');
     plinth.dataset.slug = item.slug;
     plinth.style.setProperty('--i', String(orderIdx));
 
-    // Clean top bar: EX-01 + year only (no redundant category label)
+    // Clean top bar: EX-01 + year only
     const bar = node('div', 'plinth-bar');
     const left = node('div', 'plinth-id');
     left.append(node('span', 'ex-code', code));
     if (item.year) left.append(node('span', '', String(item.year)));
-    const right = node('span', 'status-pill');
-    right.append(node('i', 'led ' + status.ledClass), node('span', '', status.label));
-    bar.append(left, right);
+    bar.append(left);
 
     const body = node('div', 'plinth-body');
     const vitrine = node('div', 'plinth-vitrine');

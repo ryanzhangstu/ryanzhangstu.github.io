@@ -39,10 +39,6 @@ window.portfolio = {
       embed: {
         mode: 'ready',
         src: 'https://ryanzhangstu.github.io/apex-gt/',
-        controls: {
-          en: 'WASD / Arrows Drive · Space Drift · C Camera · V Mode · O Settings · Esc Pause',
-          zh: 'WASD / 方向键驾驶 · 空格漂移 · C 视角 · V 切换模式 · O 设置 · Esc 暂停',
-        },
       },
       specs: [
         {
