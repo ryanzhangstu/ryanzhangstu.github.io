@@ -11,7 +11,20 @@
 <link rel="icon" href="../assets/mark.svg">
 <link rel="preload" href="../assets/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="campus.bin" as="fetch" crossorigin>
-<link rel="stylesheet" href="site.css">
+  <script>
+    (function () {
+      try {
+        const root=document.documentElement;
+        const read=k=>{try{const v=localStorage.getItem('rz-'+k);if(v)return v;}catch{}const m=document.cookie.match(new RegExp('(?:^|; )rz-'+k+'=([^;]*)'));return m?decodeURIComponent(m[1]):null;};
+        const theme=read('theme'), accent=read('accent');
+        if(theme==='dark'||theme==='light')root.dataset.theme=theme;
+        else root.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+        if(['blue','green','violet'].includes(accent))root.dataset.accent=accent;
+        if(read('lang')==='zh')root.lang='zh-CN';
+      }catch{}
+    })();
+  </script>
+<link rel="stylesheet" href="site.css?v=ex02-2">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -31,7 +44,7 @@
 </defs></svg>
 <main id="stage">
 <canvas id="campus" tabindex="0" aria-label="Interactive 3D campus"></canvas>
-<div id="print" hidden><img id="render" alt=""></div>
+<div id="print" aria-hidden="true"></div>
 <div id="shade"></div>
 <div id="load" role="status"><div></div><span>Loading campus</span></div>
 </main>
@@ -42,6 +55,7 @@
 <button id="photos" aria-pressed="false"><svg><use href="#photo"/></svg><span>Renders</span></button>
 </div>
 <div class="links">
+<button id="theme" aria-label="Dark mode"><svg viewBox="0 0 24 24"><path class="moon" d="M20.6 14.3A9 9 0 0 1 9.7 3.4a9 9 0 1 0 10.9 10.9Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g></svg></button>
 <button id="lang">中</button>
 <a class="github" aria-label="GitHub" href="https://github.com/ryanzhangstu/dipont-huayao-model" target="_blank" rel="noopener"><svg class="gh"><use href="#github"/></svg><span>GitHub</span><svg><use href="#arrow"/></svg></a>
 <button id="expand"><svg><use href="#full"/></svg></button>
@@ -51,6 +65,7 @@
 <div class="eyebrow"><i></i><span id="kicker"></span></div>
 <h1 id="title"></h1>
 <p id="desc"></p>
+<span id="preview"></span>
 </section>
 <div class="tools">
 <button id="compass">
@@ -70,5 +85,5 @@
 <div class="credit"><span id="meta"></span><span id="sub"></span></div>
 </div>
 <noscript><p>Please enable JavaScript to explore this model.</p><img width="100%" src="campus.webp" alt="Campus"></noscript>
-<script type="module" src="viewer.js"></script>
+<script type="module" src="viewer.js?v=ex02-2"></script>
 </body></html>
