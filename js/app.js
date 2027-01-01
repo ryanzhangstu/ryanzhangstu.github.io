@@ -51,6 +51,12 @@
     if (!root.hasAttribute('data-theme')) root.dataset.theme = dark.matches ? 'dark' : 'light';
     updateTools();
   }
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'rz-theme' && (e.newValue === 'light' || e.newValue === 'dark')) {
+      root.dataset.theme = e.newValue;
+      applyTheme();
+    }
+  });
   function applyAccent() {
     const value = root.dataset.accent;
     colors.forEach((el) => el.setAttribute('aria-pressed', el.dataset.color === value));
@@ -842,12 +848,22 @@
         `<text x="${c.s1[4]}" y="${c.s1[5]}" fill="var(--art-muted)" font-family="Plex, monospace" font-size="9.5" letter-spacing="1.2">S1</text>` +
         `<text x="${c.s2[4]}" y="${c.s2[5]}" fill="var(--art-ink)" font-family="Plex, monospace" font-size="9.5" letter-spacing="1.2" opacity=".76">S2</text>` +
         `<text x="${c.s3[4]}" y="${c.s3[5]}" fill="var(--art-muted)" font-family="Plex, monospace" font-size="9.5" letter-spacing="1.2">S3</text>` +
+        probeMarkup();
+      bindProbe();
+    }
+
+    function probeMarkup() {
+      return (
         '<g class="artwork-probe">' +
         '<line class="probe-h" x1="0" y1="0" x2="0" y2="0" stroke="var(--art-faint)" stroke-width="1"/>' +
         '<line class="probe-v" x1="0" y1="0" x2="0" y2="0" stroke="var(--art-faint)" stroke-width="1"/>' +
         '<circle class="probe-ring" cx="250" cy="140" r="10" stroke="var(--accent)" stroke-width="1.2" opacity=".75"/>' +
         '<circle class="probe-dot" cx="250" cy="140" r="3.4" fill="var(--accent)"/>' +
-        '</g>';
+        '</g>'
+      );
+    }
+
+    function bindProbe() {
       probeGroup = svg.querySelector('.artwork-probe');
       probeRing = svg.querySelector('.probe-ring');
       probeDot = svg.querySelector('.probe-dot');
@@ -868,7 +884,70 @@
       }
     }
 
-    if (preset === 'orbital') {
+    // Front elevation of the campus entrance, sharing the animated tracer and probe.
+    function buildCampusSVG() {
+      const outline = 'M43 235V132H92V116H123V125H161L194 113V74L236 43V27Q250 13 264 27V43L306 74V113L339 125H377V116H408V132H457V235H43Z';
+      const repeat = (xs, draw) => xs.map(draw).join('');
+      const wing = `
+        <path d="M43 235V132H92V116H123V125H160V235ZM92 132V235M123 125V235M43 137H160M43 161H160M43 186H160M43 211H160"/>
+        ${repeat([53,73,102,133], x => repeat([143,168,193,217],
+          y => `<rect x="${x}" y="${y}" width="11" height="13" fill="var(--art-faint)"/>`))}`;
+      svg.innerHTML = `
+        <circle cx="250" cy="140" r="123" stroke="var(--art-faint)" stroke-dasharray="3 6"/>
+        <path d="M250 2V272M25 125H475M25 75H475M25 235H475" stroke="var(--art-track-edge)" stroke-dasharray="3 6"/>
+        <g stroke="var(--art-muted)" stroke-width="1.1" stroke-linejoin="round" fill="var(--art-track-fill)">
+          ${wing}<g transform="translate(500 0) scale(-1 1)">${wing}</g>
+          <path d="M194 113V74L236 43V27Q250 13 264 27V43L306 74V113Z"/>
+          <path d="M236 27H264M236 43H264M241 27V43M250 27V43M259 27V43M194 74H306M194 78H306M194 103H306M241 43L224 74M259 43L276 74" fill="none"/>
+          ${repeat([201,216,231,246,261,276,291], x =>
+            `<path d="M${x} 98v-11a4.5 4.5 0 0 1 9 0v11Z" fill="var(--art-faint)"/>`)}
+          <path d="M156 128L250 94L344 128V134H156ZM163 134H337V235H163Z"/>
+          <path d="M165 128L250 99L335 128Z" fill="var(--art-faint)"/>
+          <circle cx="250" cy="115" r="7" stroke="var(--accent)" stroke-width="1.7"/>
+          <path d="M163 157H337M163 181H337M156 205H344V210H156Z"/>
+          ${repeat([171,189,230,270,311,329], x =>
+            `<path d="M${x-6} 134h12v5h-3v61h3v5h-12v-5h3v-61h-3Z"/>`)}
+          ${repeat([202,250,298], x =>
+            `<path d="M${x-12} 235v-8a12 12 0 0 1 24 0v8Z" fill="var(--art-faint)"/>`)}
+          <path d="M150 235H350V239H150ZM144 239H356V243H144ZM138 243H362V247H138Z"/>
+        </g>
+        <path class="circuit-measure" d="${outline}" stroke="var(--art-tick)" stroke-width="1.4" stroke-linejoin="round"/>
+        <path class="circuit-runner-glow" d="${outline}" pathLength="1000" stroke="var(--accent)" stroke-width="5" stroke-linejoin="round"/>
+        <path class="circuit-runner" d="${outline}" pathLength="1000" stroke="var(--accent)" stroke-width="2.6" stroke-linejoin="round"/>
+        ${probeMarkup()}`;
+      bindProbe();
+    }
+
+    if (preset === 'campus') {
+      buildCampusSVG();
+      const frames = [
+        [translate('Entrance elevation', '主楼立面'), null],
+        [copy(item.alt), item.cover],
+        [translate('Main entrance', '主楼正门'), 'dipont-huayao-model/hall.webp'],
+        [translate('Dormitory pond', '宿舍湖桥'), 'dipont-huayao-model/pond.webp'],
+      ];
+      const pictures = frames.map(([title, src], i) => {
+        const button = node('button', 'artwork-dot-btn');
+        button.type = 'button';
+        button.title = title;
+        button.setAttribute('aria-label', title);
+        button.setAttribute('aria-pressed', String(i === 0));
+        button.addEventListener('click', () => {
+          dots.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', String(i === k)));
+          svg.classList.toggle('switching', !!i);
+          pictures.forEach((img, k) => { if (img) img.classList.toggle('visible', k === i); });
+        });
+        dots.append(button);
+        if (!src) return null;
+        const picture = node('img', 'campus-print');
+        picture.alt = title;
+        picture.loading = 'lazy';
+        picture.src = src;
+        picture.draggable = false;
+        wrap.append(picture);
+        return picture;
+      });
+    } else if (preset === 'orbital') {
       svg.innerHTML =
         '<circle cx="250" cy="140" r="102" stroke="var(--art-faint)" stroke-width="1" stroke-dasharray="3 5"/>' +
         '<ellipse cx="250" cy="140" rx="168" ry="62" transform="rotate(-16 250 140)" stroke="var(--art-track-edge)" stroke-width="1.25"/>' +
@@ -971,7 +1050,7 @@
         plate.style.setProperty('--sheen-y', ((ny + 0.5) * 100).toFixed(1) + '%');
         plate.style.setProperty('--sheen-o', '1');
 
-        if (preset === 'circuit') {
+        if (preset === 'circuit' || preset === 'campus') {
           ensureSamples();
           if (sampledPoints.length) {
             const sRect = svg.getBoundingClientRect();
@@ -1178,11 +1257,12 @@
       actions.append(playBtn);
 
       const fullLink = node('a', 'secondary-pill');
-      fullLink.href = embed.src;
+      const repository = item.repository && safeEmbedSrc(item.repository);
+      fullLink.href = repository || embed.src;
       fullLink.target = '_blank';
       fullLink.rel = 'noopener noreferrer';
       fullLink.append(
-        node('span', '', translate('Open fullscreen', '独立全屏打开')),
+        node('span', '', repository ? translate('GitHub repository', 'GitHub 仓库') : translate('Open fullscreen', '独立全屏打开')),
         icon('arrow-up-right')
       );
       actions.append(fullLink);

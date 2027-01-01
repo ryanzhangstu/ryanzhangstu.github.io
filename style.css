@@ -2667,3 +2667,28 @@ html[lang='zh-CN'] .section-title {
     print-color-adjust: exact;
   }
 }
+
+/* EX-02 shares the plate, lighting and pointer interaction with EX-01. */
+.campus-print {
+  position: absolute;
+  inset: 3% 2%;
+  width: 96%;
+  height: 94%;
+  object-fit: cover;
+  border-radius: .48rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(.97);
+  transition: opacity .34s, transform .52s var(--spring), visibility 0s .35s;
+}
+.campus-print.visible {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .campus-print { transition: none; }
+  [data-slug='dipont-huayao-model'] .circuit-runner,
+  [data-slug='dipont-huayao-model'] .circuit-runner-glow { animation: none; }
+}

@@ -67,6 +67,9 @@ window.portfolio = {
       category: { en: '3D Architecture', zh: '三维建筑' },
       title: { en: 'Dipont Huayao', zh: '昆山狄邦华曜学校' },
       year: '2027',
+      artwork: 'campus',
+      artworkMeta: { stat: '1 : 1' },
+      repository: 'https://github.com/ryanzhangstu/dipont-huayao-model',
       cover: 'assets/exhibits/dipont-huayao-model/cover.webp',
       alt: { en: 'Aerial view of the campus in Kunshan', zh: '昆山狄邦华曜学校校园鸟瞰' },
       embed: {
