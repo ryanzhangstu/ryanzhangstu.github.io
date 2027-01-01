@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dipont Huayao · 3D Campus — Ryan Zhang</title>
+<meta name="author" content="Ryan Zhang">
+<meta name="description" content="Explore Kunshan’s Dipont Huayao campus in 3D. Orbit the model or step into five Blender views by Ryan Zhang.">
+<meta property="og:image" content="https://ryanzhangstu.github.io/dipont-huayao-model/campus.webp">
+<meta name="theme-color" content="#f5f5f2">
+<link rel="icon" href="../assets/mark.svg">
+<link rel="preload" href="../assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="campus.bin" as="fetch" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 .65a11.65 11.65 0 0 0-3.68 22.7c.58.11.8-.25.8-.56v-2.18c-3.25.71-3.94-1.37-3.94-1.37-.53-1.35-1.29-1.72-1.29-1.72-1.06-.72.08-.7.08-.7 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.97.11-.75.41-1.27.74-1.56-2.59-.3-5.32-1.3-5.32-5.76 0-1.27.45-2.32 1.2-3.13-.12-.29-.52-1.48.12-3.08 0 0 .98-.31 3.2 1.2a11.2 11.2 0 0 1 5.83 0c2.22-1.51 3.2-1.2 3.2-1.2.64 1.6.24 2.79.12 3.08.75.81 1.2 1.86 1.2 3.13 0 4.48-2.74 5.46-5.34 5.75.42.36.79 1.07.79 2.16v3.21c0 .31.2.68.8.56A11.65 11.65 0 0 0 12 .65Z"/>
+    </symbol>
+<symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></symbol>
+<symbol id="photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m21 14-5-4L5 20"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+<symbol id="exit" viewBox="0 0 24 24"><path d="M9 3v6H3m12-6v6h6M9 21v-6H3m12 6v-6h6"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16m-8-8h16"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+<symbol id="orbit" viewBox="0 0 24 24"><path d="M8 17c-3.5-.8-6-2.6-6-5 0-3 4.4-5.4 10-5.4S22 9 22 12c0 2.7-3.6 4.8-8 5.3M16 14l-3.5 3.5 4 3"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10h-6v-7H9v7H3z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M19 5 5 19M6 5h13v13"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M4 12h16m-9-7-7 7 7 7"/></symbol>
+</defs></svg>
+<main id="stage">
+<canvas id="campus" tabindex="0" aria-label="Interactive 3D campus"></canvas>
+<div id="print" hidden><img id="render" alt=""></div>
+<div id="shade"></div>
+<div id="load" role="status"><div></div><span>Loading campus</span></div>
+</main>
+<header>
+<a class="brand" href="../#projects/gallery" target="_top"><img src="../assets/mark.svg" alt=""><strong>Ryan Zhang</strong><span>EX–02</span></a>
+<div class="mode">
+<button id="live" aria-pressed="true"><svg><use href="#cube"/></svg><span>3D Model</span></button>
+<button id="photos" aria-pressed="false"><svg><use href="#photo"/></svg><span>Renders</span></button>
+</div>
+<div class="links">
+<button id="lang">中</button>
+<a class="github" aria-label="GitHub" href="https://github.com/ryanzhangstu/dipont-huayao-model" target="_blank" rel="noopener"><svg class="gh"><use href="#github"/></svg><span>GitHub</span><svg><use href="#arrow"/></svg></a>
+<button id="expand"><svg><use href="#full"/></svg></button>
+</div>
+</header>
+<section class="heading">
+<div class="eyebrow"><i></i><span id="kicker"></span></div>
+<h1 id="title"></h1>
+<p id="desc"></p>
+</section>
+<div class="tools">
+<button id="compass">
+<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="22.5" stroke-dasharray=".8 5.09" stroke-linecap="butt"/>
+<path d="M30 7v5m0 36v5M7 30h5m36 0h5" /><g id="needle"><path d="m30 15 4 15h-8Z" stroke="none" fill="#ff501e"/><path d="m30 45-4-15h8Z" stroke="none" fill="currentColor"/></g></svg><b>N</b>
+</button>
+<div class="stack">
+<button id="reset"><svg><use href="#home"/></svg></button>
+<button id="spin" aria-pressed="false"><svg><use href="#orbit"/></svg></button>
+<button id="in"><svg><use href="#plus"/></svg></button>
+<button id="out"><svg><use href="#minus"/></svg></button>
+</div>
+</div>
+<div class="foot">
+<div class="hint"><span id="rotateHint"></span><span id="zoomHint"></span><span id="focusHint"></span></div>
+<nav id="views"></nav>
+<div class="credit"><span id="meta"></span><span id="sub"></span></div>
+</div>
+<noscript><p>Please enable JavaScript to explore this model.</p><img width="100%" src="campus.webp" alt="Campus"></noscript>
+<script type="module" src="viewer.js"></script>
+</body></html>

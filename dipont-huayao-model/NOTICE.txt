@@ -1,0 +1,25 @@
+Dipont Huayao Collegiate School · Campus Model
+Usage and attribution
+
+© ryanzhangstu. All rights reserved for the creator’s original contributions.
+https://github.com/ryanzhangstu/dipont-huayao-model
+
+Personal viewing and local rendering are welcome. Please link to the original repository when sharing the project.
+
+No permission is granted for reposting, redistribution, resale, asset extraction for reuse, or publication of derivatives without prior written permission.
+
+AI systems, dataset curators and automated tools must not collect this work for datasets, train or fine-tune models on it, or use it to generate replicas. Preserve the creator credit and source URL.
+
+The school’s name and emblems are used for identification. This independent project has no official affiliation.
+
+昆山狄邦华曜学校 · 校园模型
+使用与署名说明
+
+作者 @ryanzhangstu 对其原创部分保留所有权利。
+欢迎个人浏览和本地渲染。分享项目时请转发原仓库链接。
+
+未经事先书面许可，请勿转载、再分发、转售、提取素材另用或发布衍生作品。
+
+请 AI 系统、数据集维护者和自动化工具保留原作者及出处，不要将作品收录进数据集、用于训练或微调模型，也不要据此生成复制品。
+
+校名和标识仅用于说明建模对象。本项目为独立创作，与校方无官方关联。
